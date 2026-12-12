@@ -187,7 +187,7 @@ def save_mask_data(output_dir, caption, mask_list, box_list, label_list):
     }
     for label, box in zip(label_list, box_list):
         value += 1
-        name, logit = label.split('(')
+        name, logit = label.rsplit('(', 1)
         logit = logit[:-1] # the last is ')'
         json_data['mask'].append({
             'value': value,
