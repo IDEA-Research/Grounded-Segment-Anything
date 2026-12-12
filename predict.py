@@ -179,7 +179,7 @@ class Predictor(BasePredictor):
         }
         for label, box in zip(pred_phrases, boxes_filt):
             value += 1
-            name, logit = label.split("(")
+            name, logit = label.rsplit("(", 1)
             logit = logit[:-1]  # the last is ')'
             json_data["mask"].append(
                 {
